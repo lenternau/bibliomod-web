@@ -114,6 +114,7 @@ main { flex: 1; }
 summary { margin-top: .75rem; cursor: pointer; font-family: var(--fuente-pixel); color: var(--verde-claro); }
 summary:focus-visible { outline: 3px solid var(--blanco); outline-offset: 3px; }
 details h3 { margin: 1.25rem 0 .5rem; color: var(--verde-creeper); }
+details h4 { margin: 1rem 0 .5rem; color: var(--verde-claro); }
 details p { color: var(--blanco); }
 .ficha-texto .aviso-lista-incompleta {
   margin-block: .9rem;
