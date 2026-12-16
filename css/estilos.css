@@ -1,0 +1,194 @@
+/* Paleta */
+:root {
+  --verde-creeper: #4caf3f;
+  --verde-oscuro: #1b4d22;
+  --verde-claro: #a6ec8f;
+  --negro: #0b0d0b;
+  --gris-oscuro: #1c1f1c;
+  --blanco: #ffffff;
+  --fuente-pixel: "Pixelify Sans", "Courier New", monospace;
+}
+
+/* Base */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--negro);
+  color: var(--blanco);
+  font: 1rem/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+h1, h2, h3, .logo { font-family: var(--fuente-pixel); line-height: 1.15; }
+h1 { font-size: clamp(2.2rem, 6vw, 3.75rem); }
+h2 { font-size: 1.9rem; }
+.ficha h2 { font-size: 1.3rem; }
+h3 { font-size: 1.3rem; }
+a { color: var(--verde-claro); }
+a:focus-visible { outline: 3px solid var(--blanco); outline-offset: 3px; }
+.contenedor { width: min(1100px, 100% - 2rem); margin-inline: auto; }
+main { flex: 1; }
+
+/* Encabezado */
+.encabezado {
+  background: var(--gris-oscuro) url("../img/franja.svg") repeat-x bottom / 256px 16px;
+  padding: 1rem 0 2rem;
+}
+.encabezado .contenedor { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between; }
+.logo { display: flex; align-items: center; gap: .6rem; font-size: 1.6rem; color: var(--blanco); text-decoration: none; }
+.logo img { width: 32px; height: 32px; image-rendering: pixelated; }
+.menu { display: flex; gap: .5rem; list-style: none; }
+.menu a {
+  display: block;
+  padding: .4rem 1rem;
+  font-family: var(--fuente-pixel);
+  color: var(--blanco);
+  text-decoration: none;
+  border: 3px solid transparent;
+}
+.menu a:hover { border-color: var(--verde-oscuro); }
+.menu a[aria-current="page"] { background: var(--verde-oscuro); border-color: var(--verde-creeper); }
+
+/* Botón con relieve tipo bloque */
+.boton {
+  display: inline-block;
+  padding: .7rem 1.5rem;
+  font-family: var(--fuente-pixel);
+  font-size: 1.2rem;
+  color: var(--negro);
+  background: var(--verde-creeper);
+  text-decoration: none;
+  box-shadow: inset -4px -4px 0 var(--verde-oscuro), inset 4px 4px 0 var(--verde-claro);
+}
+.boton:hover { background: var(--verde-claro); }
+
+/* Portada */
+.portada { display: grid; grid-template-columns: 1.4fr 1fr; gap: 3rem; align-items: center; padding-block: 4rem; }
+.portada h1 span { color: var(--verde-creeper); }
+.portada p { max-width: 48ch; margin: 1.25rem 0 2rem; font-size: 1.15rem; }
+.portada img {
+  width: 100%; max-width: 340px; justify-self: center;
+  image-rendering: pixelated;
+  border: 6px solid var(--gris-oscuro);
+  box-shadow: 14px 14px 0 var(--verde-oscuro);
+}
+
+/* Secciones */
+.banda { background: var(--gris-oscuro); padding-block: 3rem; }
+.banda h2 { margin-bottom: 1.5rem; }
+.bloques { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.25rem; }
+.bloque { background: var(--negro); border: 3px solid var(--verde-oscuro); padding: 1.5rem; }
+.bloque h3 { color: var(--verde-claro); margin-bottom: .5rem; }
+
+/* Catálogo */
+.titulo-pagina { padding-block: 3rem 2rem; }
+.titulo-pagina p { margin-top: .75rem; }
+.rejilla {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 1.5rem;
+  list-style: none;
+  padding-bottom: 4rem;
+}
+.ficha { background: var(--gris-oscuro); border: 3px solid var(--verde-oscuro); }
+.ficha-imagen {
+  aspect-ratio: 16 / 9;
+  background: conic-gradient(var(--verde-oscuro) 25%, var(--negro) 0 50%, var(--verde-oscuro) 0 75%, var(--negro) 0) 0 0 / 32px 32px;
+}
+.ficha-texto { padding: 1rem 1.25rem 1.25rem; }
+.ficha-texto p { color: var(--verde-claro); }
+
+/* Pie */
+.pie { background: var(--gris-oscuro); border-top: 6px solid var(--verde-oscuro); padding-block: 1.5rem; text-align: center; font-size: .9rem; }
+
+/* Pantallas chicas */
+@media (max-width: 720px) {
+  .portada { grid-template-columns: 1fr; padding-block: 2.5rem; }
+  .portada img { max-width: 240px; }
+}
+
+/* Especificaciones de cada mod */
+.rejilla { align-items: start; }
+.ficha:has(> .ficha-texto > details[open]) { grid-column: 1 / -1; border-color: var(--verde-creeper); }
+.ficha:has(> .ficha-texto > details[open]) .ficha-imagen { aspect-ratio: auto; height: 140px; }
+summary { margin-top: .75rem; cursor: pointer; font-family: var(--fuente-pixel); color: var(--verde-claro); }
+summary:focus-visible { outline: 3px solid var(--blanco); outline-offset: 3px; }
+details h3 { margin: 1.25rem 0 .5rem; color: var(--verde-creeper); }
+details p { color: var(--blanco); }
+.ficha-texto .aviso-lista-incompleta {
+  margin-block: .9rem;
+  padding: .8rem 1rem;
+  color: var(--blanco);
+  background: var(--negro);
+  border-left: 4px solid var(--verde-creeper);
+}
+.roster-oficial { margin-block: 1rem 1.5rem; }
+.roster-oficial img { display: block; width: 100%; height: auto; border: 3px solid var(--verde-oscuro); }
+.roster-oficial figcaption { margin-top: .5rem; color: var(--verde-claro); font-size: .9rem; }
+.criaturas { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); gap: 1rem; }
+.criatura { background: var(--negro); border: 3px solid var(--verde-oscuro); padding: 1rem; }
+.criatura ul { display: grid; gap: .3rem; margin-top: .75rem; padding-left: 1.25rem; list-style: disc; }
+.criatura li { color: var(--blanco); overflow-wrap: anywhere; }
+.criatura h4 { font-family: var(--fuente-pixel); font-size: 1.15rem; color: var(--verde-claro); margin-bottom: .25rem; }
+.criatura dl { margin-top: .75rem; }
+.criatura dl div { display: flex; justify-content: space-between; gap: 1rem; border-top: 1px solid var(--verde-oscuro); padding-block: .3rem; }
+.criatura dd { text-align: right; color: var(--verde-claro); }
+
+/* Enlace de cada mod: sin href se ve como pendiente */
+.enlace-mod { display: inline-block; margin-top: .75rem; padding: .35rem 1rem; font-family: var(--fuente-pixel); text-decoration: none; border: 3px dashed var(--verde-oscuro); color: var(--blanco); }
+.enlace-mod[href] { border: 3px solid var(--verde-claro); background: var(--verde-creeper); color: var(--negro); }
+.enlace-mod[href]:hover { background: var(--verde-claro); }
+.ficha summary { display: list-item; }
+
+/* Lista de criaturas: cada una se abre por separado */
+.criaturas { align-items: start; }
+.criatura summary { margin: 0; font-size: 1.15rem; }
+.imagen-mob-boton { display: block; width: 100%; margin-bottom: .75rem; padding: 0; cursor: zoom-in; background: transparent; border: 0; }
+.imagen-mob-boton:focus-visible, .imagen-juego-boton:focus-visible, .visor-imagen-cerrar:focus-visible { outline: 3px solid var(--blanco); outline-offset: 3px; }
+.criatura .imagen-mob { display: block; width: 100%; height: 160px; object-fit: contain; background: var(--gris-oscuro); border: 2px solid var(--verde-oscuro); }
+.criatura details[open] summary { margin-bottom: .75rem; }
+.lista-fnaf > details.criatura > ul { padding: 0; list-style: none; }
+.lista-fnaf .animatronico-item { border-top: 1px solid var(--verde-oscuro); }
+.lista-fnaf .animatronico { padding-block: .5rem; }
+.lista-fnaf .animatronico summary { font-size: 1rem; }
+.animatronico-info { display: grid; grid-template-columns: minmax(100px, 160px) minmax(0, 1fr); align-items: start; gap: .75rem; margin-top: .75rem; }
+.animatronico-info .imagen-mob-boton { margin: 0; }
+.animatronico-info p { margin: 0; overflow-wrap: anywhere; }
+.fuentes-animatronico { display: flex; flex-wrap: wrap; grid-column: 1 / -1; gap: .3rem .8rem; }
+.fuentes-animatronico a { color: var(--verde-claro); }
+.visor-imagen { width: min(1000px, calc(100vw - 2rem)); max-width: none; max-height: calc(100vh - 2rem); margin: auto; padding: 1.25rem; color: var(--blanco); background: var(--gris-oscuro); border: 3px solid var(--verde-creeper); }
+.visor-imagen::backdrop { background: rgba(0, 0, 0, .85); }
+.visor-imagen-cabecera { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
+.visor-imagen-titulo { font-family: var(--fuente-pixel); font-size: 1.5rem; }
+.visor-imagen-cerrar { padding: .4rem .8rem; color: var(--negro); background: var(--verde-claro); border: 2px solid var(--verde-oscuro); font: inherit; cursor: pointer; }
+.visor-imagen-foto { display: block; max-width: 100%; max-height: 75vh; margin-inline: auto; object-fit: contain; }
+
+@media (max-width: 520px) {
+  .animatronico-info { grid-template-columns: 1fr; }
+  .fuentes-animatronico { grid-column: auto; }
+}
+
+/* Cuenta */
+.cuenta { max-width: 440px; padding-block: 3rem 4rem; }
+.cuenta h1 { margin-bottom: 1.5rem; }
+.panel { display: flex; flex-direction: column; gap: .75rem; background: var(--gris-oscuro); border: 3px solid var(--verde-oscuro); padding: 1.5rem; }
+.panel[hidden] { display: none; }
+.panel input { padding: .6rem .75rem; font: inherit; background: var(--negro); color: var(--blanco); border: 3px solid var(--verde-oscuro); }
+.panel input:focus-visible, .panel button:focus-visible { outline: 3px solid var(--blanco); outline-offset: 2px; }
+.panel button { border: 0; cursor: pointer; }
+.panel button:disabled { opacity: .5; cursor: not-allowed; }
+.boton.secundario { background: var(--verde-oscuro); color: var(--blanco); box-shadow: inset 0 0 0 3px var(--verde-creeper); }
+.boton.secundario:hover { background: var(--verde-creeper); color: var(--negro); }
+.enlace { background: none; color: var(--verde-claro); text-decoration: underline; font: inherit; }
+#mensaje { margin-top: 1rem; color: var(--verde-claro); }
+
+/* Imágenes de cada mod */
+img.ficha-imagen { display: block; width: 100%; object-fit: cover; }
+img.ficha-imagen-fondo-liso { object-fit: contain; background: #4c6971; }
+img.ficha-imagen-gif { object-fit: contain; background: var(--negro); }
+.galeria { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr)); gap: 1rem; }
+.galeria img, .hueco { display: block; width: 100%; aspect-ratio: 16 / 9; border: 3px solid var(--verde-oscuro); }
+.galeria img { object-fit: cover; }
+.galeria .imagen-juego-boton { display: block; width: 100%; margin: 0; padding: 0; cursor: zoom-in; background: transparent; border: 0; }
+.galeria-evil-hunter img { object-fit: contain; background: var(--negro); }
+.hueco { display: grid; place-items: center; border-style: dashed; font-family: var(--fuente-pixel); color: var(--verde-claro); }
