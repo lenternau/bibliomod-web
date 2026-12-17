@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="css/estilos.css">
   <script src="js/visor-imagenes.js" defer></script>
   <script src="js/animatronicos.js" defer></script>
+  <script src="js/cobblemon-pokedex.js" defer></script>
 </head>
 <body>
   <header class="encabezado">
@@ -1559,62 +1560,19 @@
         <li class="ficha">
           <img class="ficha-imagen ficha-imagen-fondo-liso" src="img/cobbleverse.png" alt="Portada de Cobbleverse">
           <div class="ficha-texto">
-            <h2>Espacio para mod</h2>
-            <!-- Para activar el enlace, agregá: href="https://direccion-del-mod" target="_blank" rel="noopener" y cambiá el texto a "Ir al mod" -->
-            <a class="enlace-mod">Enlace pendiente</a>
+            <h2>Cobbleverse</h2>
+            <a class="enlace-mod" href="https://www.curseforge.com/minecraft/modpacks/cobbleverse-cobblemon" target="_blank" rel="noopener">Ir al mod</a>
             <details>
               <summary>Ver especificaciones</summary>
-              <h3>De qué trata</h3>
-              <p>Sin datos</p>
-              <h3>Criaturas</h3>
-              <div class="criaturas">
-                <!-- Criatura 1: inicio -->
-                <details class="criatura">
-                  <summary>Criatura 1</summary>
-                  <p><strong>Qué hace:</strong> Sin datos</p>
-                  <dl>
-                  <div><dt>Comportamiento</dt><dd>Sin datos</dd></div>
-                  <div><dt>Altura (bloques)</dt><dd>Sin datos</dd></div>
-                  <div><dt>Vida (corazones)</dt><dd>Sin datos</dd></div>
-                  <div><dt>Daño (corazones)</dt><dd>Sin datos</dd></div>
-                  <div><dt>Dónde aparece</dt><dd>Sin datos</dd></div>
-                  </dl>
-                </details>
-                <!-- Criatura 1: fin -->
-                <!-- Criatura 2: inicio -->
-                <details class="criatura">
-                  <summary>Criatura 2</summary>
-                  <p><strong>Qué hace:</strong> Sin datos</p>
-                  <dl>
-                  <div><dt>Comportamiento</dt><dd>Sin datos</dd></div>
-                  <div><dt>Altura (bloques)</dt><dd>Sin datos</dd></div>
-                  <div><dt>Vida (corazones)</dt><dd>Sin datos</dd></div>
-                  <div><dt>Daño (corazones)</dt><dd>Sin datos</dd></div>
-                  <div><dt>Dónde aparece</dt><dd>Sin datos</dd></div>
-                  </dl>
-                </details>
-                <!-- Criatura 2: fin -->
-                <!-- Criatura 3: inicio -->
-                <details class="criatura">
-                  <summary>Criatura 3</summary>
-                  <p><strong>Qué hace:</strong> Sin datos</p>
-                  <dl>
-                  <div><dt>Comportamiento</dt><dd>Sin datos</dd></div>
-                  <div><dt>Altura (bloques)</dt><dd>Sin datos</dd></div>
-                  <div><dt>Vida (corazones)</dt><dd>Sin datos</dd></div>
-                  <div><dt>Daño (corazones)</dt><dd>Sin datos</dd></div>
-                  <div><dt>Dónde aparece</dt><dd>Sin datos</dd></div>
-                  </dl>
-                </details>
-                <!-- Criatura 3: fin -->
-              </div>
-              <h3>Imágenes</h3>
-              <!-- Para poner una imagen, reemplazá un casillero por: <img src="img/mod1-foto1.png" alt="Descripción de la imagen"> -->
-              <div class="galeria">
-                <div class="hueco">Imagen 1</div>
-                <div class="hueco">Imagen 2</div>
-                <div class="hueco">Imagen 3</div>
-              </div>
+              <h3>Sobre Cobblemon</h3>
+              <p>Cobblemon añade Pokémon que aparecen en distintos biomas, pueden capturarse y participar en combates. Sus condiciones de aparición dependen de cada especie.</p>
+              <h3>Pokémon</h3>
+              <label class="busqueda-pokemon" for="buscar-pokemon">Buscar por nombre</label>
+              <input class="campo-busqueda-pokemon" id="buscar-pokemon" type="search" autocomplete="off" placeholder="Ej.: Pikachu">
+              <p class="estado-pokemon" id="estado-pokemon" role="status" aria-live="polite">Abre esta sección para cargar la lista.</p>
+              <div class="criaturas lista-pokemon" id="lista-pokemon"></div>
+              <noscript><p>Activa JavaScript para consultar la lista de Pokémon.</p></noscript>
+              <p class="fuentes-pokemon">Fuentes: <a href="https://wiki.cobblemon.com/index.php/Pok%C3%A9mon" target="_blank" rel="noopener">wiki de Cobblemon</a>, <a href="https://gitlab.com/cable-mc/cobblemon/-/tree/main/common/src/main/resources/data/cobblemon/species" target="_blank" rel="noopener">archivos oficiales de especies</a> e <a href="https://github.com/PokeAPI/sprites" target="_blank" rel="noopener">ilustraciones de PokeAPI</a>.</p>
             </details>
           </div>
         </li>

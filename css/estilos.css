@@ -134,6 +134,12 @@ details p { color: var(--blanco); }
 .criatura dl { margin-top: .75rem; }
 .criatura dl div { display: flex; justify-content: space-between; gap: 1rem; border-top: 1px solid var(--verde-oscuro); padding-block: .3rem; }
 .criatura dd { text-align: right; color: var(--verde-claro); }
+.busqueda-pokemon { display: block; margin-top: .75rem; font-family: var(--fuente-pixel); color: var(--verde-claro); }
+.campo-busqueda-pokemon { width: min(100%, 28rem); margin-top: .3rem; padding: .6rem .75rem; color: var(--blanco); background: var(--negro); border: 3px solid var(--verde-oscuro); font: inherit; }
+.campo-busqueda-pokemon:focus-visible { outline: 3px solid var(--blanco); outline-offset: 2px; }
+.estado-pokemon { margin-block: .75rem; color: var(--verde-claro); }
+.lista-pokemon .numero-pokemon { margin-top: .25rem; color: var(--verde-claro); font-size: .9rem; }
+.fuentes-pokemon { margin-top: 1.5rem; }
 
 /* Enlace de cada mod: sin href se ve como pendiente */
 .enlace-mod { display: inline-block; margin-top: .75rem; padding: .35rem 1rem; font-family: var(--fuente-pixel); text-decoration: none; border: 3px dashed var(--verde-oscuro); color: var(--blanco); }
